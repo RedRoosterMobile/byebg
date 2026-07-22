@@ -14,7 +14,7 @@ A standalone, local web app that accepts one image and returns a transparent PNG
 Use this already-downloaded snapshot:
 
 ```text
-/Users/thomasranker/.cache/huggingface/hub/models--briaai--RMBG-2.0/snapshots/5df4c9c76d8170882c34f6986e848ee07fd0ba43
+~/.cache/huggingface/hub/models--briaai--RMBG-2.0/snapshots/5df4c9c76d8170882c34f6986e848ee07fd0ba43
 ```
 
 The app will read it from `RMBG_MODEL_PATH`. A Hugging Face cache *repository* directory is not sufficient; point to the `snapshots/<revision>` directory containing `config.json` and `model.safetensors`.
@@ -28,7 +28,7 @@ The app will read it from `RMBG_MODEL_PATH`. A Hugging Face cache *repository* d
 2. Add `.env.example`:
 
    ```dotenv
-   RMBG_MODEL_PATH=/Users/thomasranker/.cache/huggingface/hub/models--briaai--RMBG-2.0/snapshots/5df4c9c76d8170882c34f6986e848ee07fd0ba43
+   RMBG_MODEL_PATH=~/.cache/huggingface/hub/models--briaai--RMBG-2.0/snapshots/5df4c9c76d8170882c34f6986e848ee07fd0ba43
    ```
 
    At startup, validate that directory and fail clearly if `config.json` or the weights are missing. Load with Transformers in local-only mode, so a typo cannot trigger a download. Prefer MPS on Apple Silicon, otherwise CPU.
