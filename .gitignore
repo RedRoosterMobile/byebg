@@ -1,0 +1,15 @@
+# Local Python environment and secrets
+.venv/
+.env
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
